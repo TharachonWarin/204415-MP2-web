@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MP2 · Guideline Kaz-study</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">ภาพรวม</a><a href="tharachon.html">TharachonWarin</a><a href="kaz.html" aria-current="page">Kaz-study</a><a href="workflow.html">วิธีทำงานร่วมกัน</a></nav>
+<main>
+<h1>ไท้ทวารัติ · Game Designer + Artist/UI</h1>
+<p class="lead">ดูแลแผนที่ Wave HUD งานภาพ ฉาก และสมดุลเกม · โฟลเดอร์หลัก <code>Content/TowerDefense/Maps</code>, <code>UI</code>, <code>Art</code></p>
+
+<h2>เริ่มต้นวันแรก</h2>
+<ol>
+<li>ติดตั้ง Unreal Engine 5.8, Git และ Git LFS</li>
+<li>Clone ตามขั้นตอนใน <a href="workflow.html">วิธีทำงานร่วมกัน</a></li>
+<li>เปิด <code>MP2.uproject</code> แมพเริ่มต้นคือ <code>Lvl_TD_Blockout</code> (มีโครงแมพแล้ว ต่อยอดจากตรงนี้)</li>
+</ol>
+
+<h2>แนวทางหลัก</h2>
+<ul>
+<li>เกมต้องอ่านออกก่อนสวย: จากกล้องหลักต้องเห็นทางเดิน ช่องวาง หิน ศัตรู 3 สี และ HP ชัดเจน</li>
+<li>ใช้ asset ที่มีก่อน: <code>ThirdParty/StylizedTurrets</code>, <code>RocksStylized</code>, <code>LaserBeamVFX</code>, <code>Mech</code></li>
+<li>ของใหม่ใส่ใน <code>Content/TowerDefense</code> ไม่แก้ไฟล์ใน <code>ThirdParty</code> ตรง ๆ ให้ Duplicate ออกมาก่อน</li>
+<li>ปรับสมดุลผ่าน Data Table เท่านั้น เปลี่ยนค่าแล้วจดเหตุผลใน commit message</li>
+</ul>
+
+<h2>Must · 12 ชม.</h2>
+<div class="scroll"><table>
+<tr><th>งาน</th><th>ชม.</th><th>เสร็จเมื่อ</th></tr>
+<tr><td><span class="tag must">M1</span> แผนที่</td><td>4</td><td>Grid 20×15, จุดเกิด, ฐาน, ช่องวาง A1–C4 ครบ 12, Spline 2 เส้นยาวเท่ากัน, หินตามแผนที่ร่าง</td></tr>
+<tr><td><span class="tag must">M4</span> ระบบ Wave 3 รอบ</td><td>5</td><td>เตรียมตัว 15 วิ เริ่มรอบใหม่ทุก 15 วิ จำนวนศัตรูมาจาก Data Table แจ้งเมื่อครบทุก Wave</td></tr>
+<tr><td><span class="tag must">M9</span> HUD และเมนูซื้อ</td><td>3</td><td>เห็นเหรียญ HP ฐาน ราคาป้อม ปุ่มที่เงินไม่พอกดไม่ได้</td></tr>
+</table></div>
+<p class="note"><strong>M1 ต้องส่งก่อน</strong> (ภายใน 30 ธ.ค.) เพราะ M2 ของธราชนน์รอเส้นทางเดิน · M4 ต้องรอ spawner (M3) และ M9 ต้องรอระบบเหรียญ (M8) ระหว่างรอให้ทำ layout HUD ด้วยค่าจำลองไปก่อน</p>
+
+<h2>Should · 5 ชม.</h2>
+<div class="scroll"><table>
+<tr><th>งาน</th><th>ชม.</th><th>เสร็จเมื่อ</th></tr>
+<tr><td><span class="tag should">S4</span> หินบังแนวยิง</td><td>2</td><td>มีหินคั่นระหว่างป้อมกับศัตรู ป้อมไม่ยิง (ตกลงกับธราชนน์เพราะแตะ <code>BP_TurretBase</code>)</td></tr>
+<tr><td><span class="tag should">S8</span> บอก Wave และนับถอยหลัง</td><td>1</td><td>แสดง “Wave n/3” และเวลาที่เหลือ</td></tr>
+<tr><td><span class="tag should">S9</span> กล้องเลื่อนตามศัตรู</td><td>2</td><td>ตามตัวหน้าสุด ผู้เล่นเลื่อนกลับเองได้</td></tr>
+</table></div>
+
+<h2>Could · 2 ชม.</h2>
+<ul>
+<li><span class="tag could">C1</span> เอฟเฟกต์ตอนป้อมยิง</li>
+<li><span class="tag could">C5</span> สกินป้อม</li>
+</ul>
+
+<h2>สมดุลเกม: จุดที่ต้องทดสอบ</h2>
+<ul>
+<li><strong>เป้า 500 คะแนน:</strong> คะแนนกำจัดรวม 355 + โทเคน 150 = 505 ถ้าไม่ได้ Perfect Wave เลยต้องเก็บโทเคนครบและกำจัดได้หมด เล่นจริงแล้วดูว่ายากเกินไปหรือไม่ (Perfect ครบทุก Wave ได้สูงสุด 576)</li>
+<li><strong>ความคุ้มของป้อม:</strong> ดาเมจต่อวินาทีต่อ 100 เหรียญคือ Laser 6, Shotgun ประมาณ 12, Sniper 6 ดูว่า Shotgun คุ้มเกินไปหรือระยะสั้นชดเชยพอ</li>
+<li><strong>เหมือง:</strong> คืนทุนใน 24 วิ ดูว่าการเปิดด้วยเหมือง 2 ตัวกลายเป็นวิธีเดียวที่ดีที่สุดหรือเปล่า</li>
+<li>ความยาวรอบควรอยู่ที่ 1.5–2 นาที</li>
+</ul>
+</main>
+</body>
+</html>

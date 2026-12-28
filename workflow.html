@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MP2 · วิธีทำงานร่วมกัน</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">ภาพรวม</a><a href="tharachon.html">TharachonWarin</a><a href="kaz.html">Kaz-study</a><a href="workflow.html" aria-current="page">วิธีทำงานร่วมกัน</a></nav>
+<main>
+<h1>วิธีทำงานร่วมกัน</h1>
+<p class="note"><strong>ไฟล์ <code>.uasset</code> และ <code>.umap</code> merge ไม่ได้</strong> ถ้าสองคนแก้ไฟล์เดียวกัน งานของคนหนึ่งจะหาย บอกกันก่อนเปิดแก้ทุกครั้ง</p>
+
+<h2>ติดตั้งครั้งแรก</h2>
+<pre><code>git lfs install</code></pre>
+<pre><code>git clone git@github.com:TharachonWarin/204415-MP2.git</code></pre>
+
+<h2>ทำงานแต่ละครั้ง</h2>
+<ol>
+<li>ดึงงานล่าสุดก่อนเปิด Unreal
+<pre><code>git switch main
+git pull</code></pre></li>
+<li>แตก branch ชื่อ <code>feature/&lt;รหัสงาน&gt;-&lt;ชื่อสั้น&gt;</code> เช่น
+<pre><code>git switch -c feature/M2-enemy-path</code></pre></li>
+<li>Save All ใน Unreal ปิด editor แล้วตรวจไฟล์ที่เปลี่ยน
+<pre><code>git status</code></pre></li>
+<li>เพิ่มเฉพาะโฟลเดอร์ที่ตั้งใจแก้ แล้ว commit
+<pre><code>git add Content/TowerDefense</code></pre>
+<pre><code>git commit -m "M2: enemies follow both paths"</code></pre></li>
+<li>Push แล้วเปิด Pull Request ให้อีกคนลองเล่นก่อน merge งานเล็กควร merge ภายใน 1–2 วัน</li>
+</ol>
+
+<h2>กติกา</h2>
+<ul>
+<li>ห้ามใช้ <code>git add .</code> หรือ <code>git add -A</code> เพราะอาจพา asset pack ขนาดใหญ่ขึ้นไปด้วย (เช่น <code>Content/ParagonMinions</code> ประมาณ 4.8 GB ซึ่งยังไม่อยู่ใน git)</li>
+<li>จะเพิ่ม asset pack ใหม่ต้องคุยกันก่อน เพราะกินโควตา Git LFS</li>
+<li>เก็บ repo เป็น private เพราะมี asset จาก Fab ซึ่งโดยทั่วไปไม่อนุญาตให้แจกจ่ายไฟล์ต้นฉบับต่อ</li>
+<li>แมพ <code>Lvl_TD_Blockout</code> มี Kaz เป็นเจ้าของ คนอื่นวางของในแมพทดสอบของตัวเอง</li>
+<li>ห้าม force push ที่ <code>main</code></li>
+</ul>
+
+<h2>โครงโฟลเดอร์</h2>
+<div class="scroll"><table>
+<tr><th>โฟลเดอร์ใน <code>Content/TowerDefense</code></th><th>ใช้เก็บ</th><th>เจ้าของ</th></tr>
+<tr><td><code>Blueprints/</code></td><td>ศัตรู ป้อม ฐาน ระบบเกม</td><td>ธราชนน์</td></tr>
+<tr><td><code>Audio/</code></td><td>เสียง</td><td>ธราชนน์</td></tr>
+<tr><td><code>Data/</code></td><td>Data Table ค่าตัวเลข</td><td>ธราชนน์สร้างโครง, Kaz ปรับค่า</td></tr>
+<tr><td><code>Maps/</code></td><td>แมพ</td><td>Kaz</td></tr>
+<tr><td><code>UI/</code></td><td>Widget Blueprint (<code>WBP_</code>)</td><td>Kaz</td></tr>
+<tr><td><code>Art/</code></td><td>Material โมเดล เอฟเฟกต์</td><td>Kaz</td></tr>
+</table></div>
+<p>คำนำหน้าชื่อ: <code>BP_</code> Blueprint, <code>WBP_</code> Widget, <code>DT_</code> Data Table, <code>M_</code>/<code>MI_</code> Material, <code>NS_</code> Niagara</p>
+
+<h2>นิยามคำว่า “เสร็จ”</h2>
+<ul>
+<li>ผ่านเงื่อนไข “เสร็จเมื่อ” ในหน้าของเจ้าของงาน</li>
+<li>Compile ผ่าน กด Play ได้ ไม่มี error สีแดง</li>
+<li>อีกคน pull แล้วลองเล่นได้</li>
+</ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MP2 Tower Defense · ภาพรวม</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html" aria-current="page">ภาพรวม</a><a href="tharachon.html">TharachonWarin</a><a href="kaz.html">Kaz-study</a><a href="workflow.html">วิธีทำงานร่วมกัน</a></nav>
+<main>
+<h1>MP2 · Tower Defense</h1>
+<p class="lead">ทีม DoMoreSleep · 204415 · Unreal Engine 5.8 (Blueprint)</p>
+<p class="note">ความรู้สึกที่ต้องการ: “วางแผนให้ดีแล้วลุ้นว่าแนวป้องกันจะเอาอยู่ไหม” · รอบละประมาณ 1.5–2 นาที</p>
+
+<h2>Guideline ของแต่ละคน</h2>
+<div class="scroll"><table>
+<tr><th>สมาชิก</th><th>บทบาท</th><th>Must</th><th>Should</th><th>Could</th></tr>
+<tr><td><a href="tharachon.html">ธราชนน์ (TharachonWarin)</a></td><td>Programmer + QA/Sound</td><td>M2, M3, M5–M8, M10 (20 ชม.)</td><td>S1–S3, S5–S7, S10 (18 ชม.)</td><td>C2 (1 ชม.)</td></tr>
+<tr><td><a href="kaz.html">ไท้ทวารัติ (Kaz-study)</a></td><td>Game Designer + Artist/UI</td><td>M1, M4, M9 (12 ชม.)</td><td>S4, S8, S9 (5 ชม.)</td><td>C1, C5 (2 ชม.)</td></tr>
+</table></div>
+<p>ยังไม่มีเจ้าของ: C3, C4, C6, C7, C8</p>
+
+<h2>กำหนดการ</h2>
+<div class="scroll"><table>
+<tr><th>ช่วง</th><th>เป้าหมาย</th><th>ธราชนน์</th><th>ไท้ทวารัติ</th></tr>
+<tr><td>28 ธ.ค. – 3 ม.ค.</td><td>ศัตรูเกิด เดินถึงฐาน HP ลด</td><td>M2, M3, M7 (9 ชม.)</td><td>M1 (4 ชม.)</td></tr>
+<tr><td>4 – 10 ม.ค.</td><td><strong>เล่นจบได้</strong></td><td>M5, M6, M8, M10 (11 ชม.)</td><td>M4, M9 (8 ชม.)</td></tr>
+<tr><td>11 – 24 ม.ค.</td><td colspan="3">ช่วงสอบ ไม่นัดงาน</td></tr>
+<tr><td>25 – 31 ม.ค.</td><td>เพิ่มความหลากหลาย ทดสอบ ปรับสมดุล</td><td>S1, S2, S10, S3 (13 ชม.)</td><td>ปรับสมดุล สไปรต์ ฉาก (S4, S8, S9 เมื่อมีเวลา)</td></tr>
+</table></div>
+<p class="note"><strong>ความเสี่ยงเรื่องเวลา:</strong> งบคนละ 30 ชม. (10 ชม./สัปดาห์) แต่ธราชนน์มี Must 20 ชม. + Should ตามลำดับการทำ 13 ชม. = 33 ชม. ยังไม่รวมทดสอบและแก้บั๊ก ควรตกลงกันก่อน 25 ม.ค. ว่าจะย้ายงานบางชิ้น (เช่น S3 หรือ S10) หรือตัดออก</p>
+
+<h2>กติกาที่ต้องใช้ตรงกัน</h2>
+<ul>
+<li>Grid 20×15 มองจากด้านบน ธีมทะเลทราย จุดเกิดกลางบน ฐานกลางล่าง</li>
+<li>ทางตายตัว 2 เส้นยาวเท่ากัน ศัตรูออกสลับซ้ายขวา ห่างกันตัวละ 1.5 วิ</li>
+<li>เตรียมตัว 15 วิ และเริ่ม Wave ใหม่ทุก 15 วิ</li>
+<li>Wave 1: Basic 5 · Wave 2: Basic 5 + Fast 3 · Wave 3: Basic 6 + Fast 6 + Tank 2</li>
+<li>ช่องวาง 12 ช่อง (โซน A, B, C โซนละ 4) วางป้อมและเหมืองรวมไม่เกิน 6 เหมืองไม่เกิน 2</li>
+<li>เริ่ม 100 เหรียญ · ป้อมยิงศัตรูใกล้สุดที่อยู่ในระยะและไม่ถูกหินบัง</li>
+<li>อัปเกรดป้อมละ 1 ครั้ง ราคาเท่าราคาป้อม ดาเมจ ×1.5 ปัดขึ้น (Laser 5, Shotgun 8, Sniper 23)</li>
+<li>แพ้เมื่อ HP ฐาน (100) เหลือ 0 · ชนะเมื่อครบ 3 Wave และไม่เหลือศัตรู</li>
+<li>เป้ารอง 500 คะแนน: Basic 10, Fast 15, Tank 30, โทเคน 10 (Wave ละ 5) · Perfect Wave คะแนนกำจัดของ Wave นั้น ×1.2</li>
+</ul>
+<div class="scroll"><table>
+<tr><th>ศัตรู</th><th>HP</th><th>ช่อง/วิ</th><th>หัก HP ฐาน</th><th>เหรียญ</th></tr>
+<tr><td>Basic (เขียว)</td><td>10</td><td>1.5</td><td>10</td><td>10</td></tr>
+<tr><td>Fast (น้ำเงิน)</td><td>8</td><td>2.5</td><td>10</td><td>12</td></tr>
+<tr><td>Tank (แดง)</td><td>20</td><td>0.8</td><td>25</td><td>25</td></tr>
+</table></div>
+<br>
+<div class="scroll"><table>
+<tr><th>ป้อม</th><th>ดาเมจ</th><th>ยิงทุก (วิ)</th><th>ระยะ (ช่อง)</th><th>ราคา</th></tr>
+<tr><td>Laser</td><td>3</td><td>1.0</td><td>3</td><td>50</td></tr>
+<tr><td>Shotgun</td><td>5</td><td>0.6</td><td>2</td><td>70</td></tr>
+<tr><td>Sniper</td><td>15</td><td>2.5</td><td>8</td><td>100</td></tr>
+<tr><td>เหมืองเหรียญ</td><td colspan="3">ไม่ยิง ได้ +10 ทุก 4 วิ อัปเกรดไม่ได้</td><td>60</td></tr>
+</table></div>
+
+<h2>ไม่ทำรอบนี้</h2>
+<p>ผู้เล่นหลายคน, โหมดแข่งขัน, เวอร์ชันมือถือ, Wave สุ่มไม่รู้จบ, AI หลบสิ่งกีดขวางเอง</p>
+</main>
+</body>
+</html>
