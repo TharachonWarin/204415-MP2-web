@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MP2 · Guideline TharachonWarin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav><a href="index.html">ภาพรวม</a><a href="tharachon.html" aria-current="page">TharachonWarin</a><a href="kaz.html">Kaz-study</a><a href="workflow.html">วิธีทำงานร่วมกัน</a></nav>
+<nav><a href="index.html">ภาพรวม</a><a href="build.html">วิธีสร้างเกม</a><a href="tharachon.html" aria-current="page">TharachonWarin</a><a href="kaz.html">Kaz-study</a><a href="workflow.html">วิธีทำงานร่วมกัน</a></nav>
 <main>
 <h1>ธราชนน์ · Programmer + QA/Sound</h1>
 <p class="lead">ดูแลระบบเกมทั้งหมด การรวมงาน การทดสอบ และเสียง · โฟลเดอร์หลัก <code>Content/TowerDefense/Blueprints</code> และ <code>Audio</code></p>
@@ -49,6 +52,77 @@
 <h2>Could · เสียง</h2>
 <p><span class="tag could">C2</span> (1 ชม.) เสียงยิงและระเบิด มีเสียง UI ให้ใช้ใน <code>Content/ThirdParty/InterfaceSounds</code></p>
 
+<h2>ตารางรายสัปดาห์ (วันที่เสนอ)</h2>
+<div class="scroll"><table>
+<tr><th>วัน (ชม.)</th><th>งาน</th><th>เช็กตอนเลิก</th></tr>
+<tr><td>จ. 28 – อ. 29 ธ.ค. (4)</td><td>M2 (ใช้ spline ชั่วคราวในแมป Dev ก่อน M1 มา)</td><td>ศัตรูเดินสุดเส้น</td></tr>
+<tr><td>พ. 30 ธ.ค. (2)</td><td>M3 spawner</td><td>ปล่อยสลับสองเส้น</td></tr>
+<tr><td>ส. 2 ม.ค. (3)</td><td>M3 ต่อ, M7, package</td><td><strong>จุดตรวจ 1</strong></td></tr>
+<tr><td>จ. 4 ม.ค. (2)</td><td>M8</td><td>เหรียญเพิ่มและหักถูก</td></tr>
+<tr><td>อ. 5 – พ. 6 ม.ค. (4)</td><td>M5, เริ่ม M6</td><td>วางได้ไม่เกิน 6</td></tr>
+<tr><td>ส. 9 ม.ค. (5)</td><td>M6, M10, package</td><td><strong>จุดตรวจ 2</strong></td></tr>
+<tr><td>จ. 25 – อ. 26 ม.ค. (7)</td><td>S1, S2</td><td>Wave 3 ครบทุกชนิด</td></tr>
+<tr><td>พฤ. 28 ม.ค. (3)</td><td>S10</td><td>เหมืองจ่ายเหรียญ</td></tr>
+<tr><td>ส. 30 ม.ค. (3)</td><td>S3, package</td><td><strong>จุดตรวจ 3</strong></td></tr>
+</table></div>
+<h2>วิธีสร้างทีละระบบ</h2>
+<h3>M2 · ศัตรูเดินตามทาง</h3>
+<ol>
+<li><code>BP_EnemyPath</code>: Actor มี Spline Component ชื่อ <code>PathSpline</code></li>
+<li><code>BP_EnemyBase</code>: ตัวแปร <code>Path</code>, <code>Distance</code>, <code>Speed</code>, <code>HP</code></li>
+<li>Event Tick: <code>Distance += Speed × CellSize × DeltaSeconds</code> → Get Location at Distance Along Spline → Set Actor Location</li>
+<li>เมื่อ Distance ≥ Spline Length: แจ้งฐาน แล้ว Destroy</li>
+</ol>
+<p class="test"><strong>ทดสอบ:</strong> วางเส้นทางใน Dev แล้วศัตรูเดินครบ ความเร็ว 1.5 ช่อง/วิ</p>
+<h3>M3 · Spawner</h3>
+<ol>
+<li>ตัวแปร <code>Paths</code> (2 เส้น), <code>NextPathIndex</code>, คิวศัตรูที่รอปล่อย</li>
+<li><code>SpawnGroup(Type, Count)</code> เติมคิว แล้วใช้ Set Timer 1.5 วิ ปล่อยทีละตัว สลับเส้นทุกตัว</li>
+</ol>
+<p class="test"><strong>ทดสอบ:</strong> สั่ง 5 ตัว ออกซ้ายขวาสลับกัน ห่างกัน 1.5 วิ</p>
+<h3>M7 · HP ฐาน</h3>
+<ol>
+<li><code>BP_Base</code>: <code>HP</code> = 100, <code>TakeHit(Amount)</code> ใช้ Clamp ไม่ให้ติดลบ</li>
+<li>เรียก <code>OnBaseHPChanged</code> ทุกครั้ง และ <code>OnBaseDestroyed</code> ครั้งเดียวเมื่อเหลือ 0</li>
+</ol>
+<p class="test"><strong>ทดสอบ:</strong> Basic ถึงฐาน 1 ตัว HP เหลือ 90</p>
+<h3>M8 · เหรียญ</h3>
+<ol>
+<li>ใน <code>BP_TDGameMode</code>: <code>Coins</code> = 100, <code>AddCoins</code>, <code>TrySpend(Cost) → Boolean</code></li>
+<li>ศัตรูตายจากป้อมเท่านั้นจึงได้เหรียญ ตัวที่ถึงฐานไม่ได้</li>
+</ol>
+<p class="test"><strong>ทดสอบ:</strong> กำจัด Basic ได้ +10, ซื้อ Laser หัก 50, เงินไม่พอคืน False</p>
+<h3>M5 · ช่องวาง</h3>
+<ol>
+<li><code>BP_BuildSlot</code>: ตัวแปร <code>Occupant</code> รับคลิกผ่าน On Clicked (เปิด Enable Click Events ใน PlayerController)</li>
+<li><code>TryBuild</code>: ช่องว่าง → จำนวนที่วางแล้ว &lt; 6 → <code>TrySpend</code> → Spawn</li>
+</ol>
+<p class="test"><strong>ทดสอบ:</strong> วางช่องเดิมซ้ำไม่ได้ ชิ้นที่ 7 ไม่ได้ และไม่เสียเหรียญ</p>
+<h3>M6 · ป้อม Laser</h3>
+<ol>
+<li><code>BP_TurretBase</code>: ค่าจาก <code>DT_Turrets</code>, Set Timer ตาม <code>FireInterval</code></li>
+<li>ทุกรอบ: หาศัตรูในระยะ <code>Range × CellSize</code> → เลือกตัวใกล้สุด → หันป้อม → <code>ApplyHit</code></li>
+<li>ยิงแสดงด้วย Draw Debug Line ก่อน เอฟเฟกต์จริงเป็น C1</li>
+</ol>
+<p class="test"><strong>ทดสอบ:</strong> Basic (10 HP) ตายในนัดที่ 4</p>
+<h3>M10 · ชนะ แพ้ เริ่มใหม่</h3>
+<ol>
+<li>Bind <code>OnBaseDestroyed</code> = แพ้</li>
+<li>ชนะเมื่อ <code>OnAllWavesCleared</code> (ไม่เหลือศัตรู) และ HP &gt; 0</li>
+<li>แสดง Widget ผลลัพธ์ ปุ่ม Restart ใช้ Open Level แมปเดิม</li>
+</ol>
+<p class="test"><strong>ทดสอบ:</strong> ชนะ แพ้ แล้ว Restart ได้ เหรียญ 100 HP 100 Wave 1</p>
+<h3>S1 · S2 · ชนิดเพิ่ม</h3>
+<ol>
+<li>สร้างเป็นลูกของคลาสแม่ หรือเลือกแถว Data Table เปลี่ยนเฉพาะค่าและสี</li>
+</ol>
+<p class="test"><strong>ทดสอบ:</strong> ค่าทุกชนิดตรงตาราง</p>
+<h3>S10 · เหมือง และ S3 · อัปเกรด</h3>
+<ol>
+<li>เหมือง: Set Timer 4 วิ เรียก <code>AddCoins(10)</code> นับรวมใน 6 ช่อง และไม่เกิน 2</li>
+<li>อัปเกรด: คลิกป้อม → <code>TrySpend(ราคาป้อม)</code> → <code>Damage = Ceil(Damage × 1.5)</code> → ตั้ง <code>bUpgraded</code></li>
+</ol>
+<p class="test"><strong>ทดสอบ:</strong> เหมืองตัวที่ 3 วางไม่ได้ อัปเกรดซ้ำไม่ได้</p>
 <h2>QA: รายการทดสอบก่อน merge เข้า main</h2>
 <ul>
 <li>เปิด <code>Lvl_TD_Blockout</code> กด Play ได้ ไม่มี error สีแดงใน Output Log</li>

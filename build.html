@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MP2 · วิธีสร้างเกม</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">ภาพรวม</a><a href="build.html" aria-current="page">วิธีสร้างเกม</a><a href="tharachon.html">TharachonWarin</a><a href="kaz.html">Kaz-study</a><a href="workflow.html">วิธีทำงานร่วมกัน</a></nav>
+<main>
+<h1>วิธีสร้างเกม (แบบ MP1)</h1>
+<p class="lead">ใช้วิธีเดียวกับ Back to Office: ตัวเลขชัดก่อน → กล่องก่อน → ระบบทีละ Blueprint → ทดสอบในแมปแยก → package ตามจุดตรวจ → ตกแต่งทีหลัง</p>
+
+<h2>ลำดับการสร้าง</h2>
+<ol>
+<li><strong>ล็อกตัวเลข:</strong> ค่าทั้งหมดอยู่ในหน้า <a href="index.html">ภาพรวม</a> ถ้าจะเปลี่ยน ให้จดว่าเปลี่ยนจากอะไรเป็นอะไรและเพราะอะไร</li>
+<li><strong>Blockout:</strong> สร้างแมปด้วยกล่องก่อน ตั้งชื่อ actor ขึ้นต้น <code>BO_</code> ใช้สีแยกบทบาท (ทาง จุดเกิด ฐาน หิน โซน A/B/C) เริ่มจาก <code>Lvl_TD_Blockout</code> ถ้าจะสร้างด้วย Python แบบ MP1 ต้องเปิดปลั๊กอิน Python Editor Script Plugin และให้สคริปต์แทนที่เฉพาะ actor ชื่อ <code>BO_*</code></li>
+<li><strong>ระบบทีละ Blueprint:</strong> สร้าง → Compile → Save → ทดสอบใน <code>Content/TowerDefense/Dev</code> ก่อนวางลงแมปจริง</li>
+<li><strong>ต่อเข้าแมปจริง:</strong> เจ้าของแมปเป็นคนวาง หรือนัดกันก่อนว่าใครถือแมป</li>
+<li><strong>จุดตรวจใน exe:</strong> package แล้วเล่นจริง ไม่นับผลจาก PIE อย่างเดียว</li>
+<li><strong>ตกแต่ง:</strong> ทำหลังเล่นจบได้แล้ว แทนกล่องด้วยโมเดลขนาดเท่าเดิม ห้ามย้ายช่องวาง เส้นทาง หรือ actor ที่เป็น <code>BP_</code></li>
+</ol>
+
+<h2>Blueprint ที่ต้องมี</h2>
+<p>ชื่อเหล่านี้เป็นข้อตกลงร่วม ใช้ให้ตรงกันเพื่อให้งานสองคนต่อกันได้</p>
+<div class="scroll"><table>
+<tr><th>Blueprint</th><th>หน้าที่</th><th>สิ่งที่คนอื่นเรียกใช้</th><th>คนทำ</th></tr>
+<tr><td><code>BP_TDGameMode</code></td><td>เหรียญ คะแนน สถานะเกม</td><td><code>AddCoins</code>, <code>TrySpend</code>, <code>OnCoinsChanged</code>, <code>OnGameEnded</code></td><td>ธราชนน์</td></tr>
+<tr><td><code>BP_EnemyPath</code></td><td>Spline ทางเดิน (2 เส้น)</td><td><code>PathSpline</code></td><td>ธราชนน์ (Kaz วางในแมป)</td></tr>
+<tr><td><code>BP_EnemyBase</code></td><td>เดินตาม spline รับดาเมจ</td><td><code>ApplyHit</code>, <code>OnEnemyRemoved</code></td><td>ธราชนน์</td></tr>
+<tr><td><code>BP_EnemySpawner</code></td><td>ปล่อยศัตรูสลับสองเส้น</td><td><code>SpawnGroup(Type, Count)</code></td><td>ธราชนน์</td></tr>
+<tr><td><code>BP_Base</code></td><td>HP ฐาน</td><td><code>OnBaseHPChanged</code>, <code>OnBaseDestroyed</code></td><td>ธราชนน์</td></tr>
+<tr><td><code>BP_BuildSlot</code></td><td>ช่องวาง 12 ช่อง</td><td><code>TryBuild(TurretType)</code></td><td>ธราชนน์ (Kaz วางในแมป)</td></tr>
+<tr><td><code>BP_TurretBase</code></td><td>เล็งและยิง</td><td><code>Upgrade</code></td><td>ธราชนน์</td></tr>
+<tr><td><code>BP_WaveManager</code></td><td>Wave 3 รอบและนับถอยหลัง</td><td><code>OnWaveChanged</code>, <code>OnAllWavesCleared</code></td><td>Kaz</td></tr>
+<tr><td><code>WBP_HUD</code></td><td>เหรียญ HP Wave เมนูซื้อ</td><td>รับค่าจาก Dispatcher ข้างบน</td><td>Kaz</td></tr>
+</table></div>
+<p>ข้อมูลตัวเลข: <code>DT_Enemies</code>, <code>DT_Turrets</code>, <code>DT_Waves</code> และค่า <code>CellSize</code> (ความกว้างช่องเป็น cm ตามแมป blockout) ความเร็วและระยะในเอกสารเป็น “ช่อง” ให้คูณ <code>CellSize</code></p>
+
+<h2>จุดตรวจ</h2>
+<div class="scroll"><table>
+<tr><th>จุดตรวจ (สิ้นวัน)</th><th>ต้องทำได้ใน exe</th><th>ถ้ายังไม่ได้</th></tr>
+<tr><td>1 · อา. 3 ม.ค.</td><td>ศัตรู Basic เกิด เดินสองเส้นถึงฐาน HP ลด</td><td>หยุดงานภาพและ Could ทั้งหมด Kaz ช่วยทดสอบและวางของในแมป</td></tr>
+<tr><td>2 · อา. 10 ม.ค.</td><td>เล่นครบ 3 Wave ด้วยป้อม Laser ชนะ แพ้ และเริ่มใหม่ได้</td><td>ใช้ HUD แบบข้อความล้วน เลื่อน Should ออกไปจนกว่าจะเล่นจบได้</td></tr>
+<tr><td>3 · อา. 31 ม.ค.</td><td>S1, S2, S10, S3 ใช้งานได้ ปรับสมดุลแล้ว</td><td>ตัด S3 ก่อน แล้วค่อยตัด S10</td></tr>
+</table></div>
+
+<h2>Package ทุกจุดตรวจ</h2>
+<ul>
+<li>คืนค่าที่ตั้งไว้ทดสอบใน Class Defaults และ Data Table (เหรียญ 100, HP 100)</li>
+<li>Project Settings → Maps &amp; Modes: Game Default Map และ GameMode ถูกต้อง · Packaging: มีทุกแมปที่เกมเปิด</li>
+<li>Save All → commit และ push ก่อน package</li>
+<li>Platforms → Windows → Package Project ไปโฟลเดอร์นอก repo แล้วเล่นไฟล์ exe</li>
+<li>ตอนส่งงานใช้ Shipping และลองบนอีกเครื่อง แนบไฟล์ zip ใน GitHub Release</li>
+</ul>
+
+<h2>บทเรียนจาก MP1</h2>
+<div class="scroll"><table>
+<tr><th>อาการ</th><th>ตรวจ</th></tr>
+<tr><td>กดปุ่มแล้ว Input Action ไม่ทำงาน</td><td>mapping ต้องอยู่ใน <strong>Default Key Mappings</strong> ของ IMC ไม่ใช่ Mapping Profile Overrides</td></tr>
+<tr><td>Trace หรือการคลิกชนกล่องที่มองไม่เห็น</td><td>preset OverlapOnlyPawn ยัง Block ช่อง Visibility ให้ตั้งเป็น Ignore (กระทบการคลิกช่องวางและการเช็กหินบัง)</td></tr>
+<tr><td>ของที่ต้องขยับไม่ขยับ</td><td>Mobility ต้องเป็น Movable</td></tr>
+<tr><td>แมปเป็นจอดำใน exe</td><td>ยังไม่ได้ใส่แมปใน List of maps to include</td></tr>
+<tr><td>ข้อความไทยในเกมเป็นกล่องสี่เหลี่ยม</td><td>ใช้ข้อความอังกฤษ หรือ import ฟอนต์ไทยเอง</td></tr>
+<tr><td>ไม่รู้ว่าโหนดทำงานไหม</td><td>ใส่ Print String ขึ้นต้น <code>[Wave]</code>, <code>[Turret]</code> แล้วค้นใน <code>Saved/Logs</code></td></tr>
+</table></div>
+
+<h2>เอกสารและเครดิต</h2>
+<ul>
+<li>งานไหนต่อยาก เขียนคู่มือต่อ Blueprint ทีละขั้นไว้ใน <code>Docs/Guides</code> ของ repo เกม (component, ตัวแปร, ฟังก์ชัน, Event Graph, ตารางทดสอบ)</li>
+<li>ส่งต่องานให้บอก: commit ล่าสุด อะไรเสร็จแล้ว อะไรยังไม่เสร็จ ไฟล์ไหนห้ามแก้</li>
+<li>บันทึก asset ที่ใช้ แหล่งเรียนรู้ และการใช้ Claude ใน <code>CREDITS.md</code></li>
+</ul>
+</main>
+</body>
+</html>

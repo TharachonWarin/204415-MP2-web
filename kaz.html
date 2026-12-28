@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MP2 · Guideline Kaz-study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav><a href="index.html">ภาพรวม</a><a href="tharachon.html">TharachonWarin</a><a href="kaz.html" aria-current="page">Kaz-study</a><a href="workflow.html">วิธีทำงานร่วมกัน</a></nav>
+<nav><a href="index.html">ภาพรวม</a><a href="build.html">วิธีสร้างเกม</a><a href="tharachon.html">TharachonWarin</a><a href="kaz.html" aria-current="page">Kaz-study</a><a href="workflow.html">วิธีทำงานร่วมกัน</a></nav>
 <main>
 <h1>ไท้ทวารัติ · Game Designer + Artist/UI</h1>
 <p class="lead">ดูแลแผนที่ Wave HUD งานภาพ ฉาก และสมดุลเกม · โฟลเดอร์หลัก <code>Content/TowerDefense/Maps</code>, <code>UI</code>, <code>Art</code></p>
@@ -50,6 +53,45 @@
 <li><span class="tag could">C5</span> สกินป้อม</li>
 </ul>
 
+<h2>ตารางรายสัปดาห์ (วันที่เสนอ)</h2>
+<div class="scroll"><table>
+<tr><th>วัน (ชม.)</th><th>งาน</th><th>เช็กตอนเลิก</th></tr>
+<tr><td>จ. 28 – อ. 29 ธ.ค. (4)</td><td>M1 แมปและเส้นทาง แล้ว push</td><td>Spline 2 เส้นยาวเท่ากัน</td></tr>
+<tr><td>ส. 2 ม.ค.</td><td>pull แล้วช่วยทดสอบ exe</td><td><strong>จุดตรวจ 1</strong></td></tr>
+<tr><td>อ. 5 และ พฤ. 7 ม.ค. (5)</td><td>M4 Wave</td><td>ครบ 3 รอบ</td></tr>
+<tr><td>ส. 9 ม.ค. (3)</td><td>M9 HUD, ทดสอบ exe</td><td><strong>จุดตรวจ 2</strong></td></tr>
+<tr><td>25 – 31 ม.ค. (ราว 10)</td><td>ปรับสมดุล ตกแต่ง S4, S8, S9, C1, C5</td><td><strong>จุดตรวจ 3</strong></td></tr>
+</table></div>
+<h2>วิธีสร้างทีละระบบ</h2>
+<h3>M1 · Blockout แมป</h3>
+<ol>
+<li>ต่อจาก <code>Lvl_TD_Blockout</code> วัดความกว้าง 1 ช่องเป็น cm แล้วแจ้งธราชนน์ (ค่า <code>CellSize</code>)</li>
+<li>ตรวจกล่อง <code>BO_</code>: Grid 20×15 จุดเกิด ฐาน หิน โซน A/B/C</li>
+<li>วาง <code>BP_EnemyPath</code> 2 เส้นตามทาง (ถ้ายังไม่มี BP ให้ใช้ Actor ที่มี Spline ชั่วคราว)</li>
+<li>ทำเครื่องหมายช่องวาง A1–C4 แล้วเปลี่ยนเป็น <code>BP_BuildSlot</code> ในสัปดาห์ที่ 2</li>
+</ol>
+<p class="test"><strong>ทดสอบ:</strong> ความยาว spline สองเส้นต่างกันไม่เกินครึ่งช่อง ช่องวางไม่ทับทางเดิน</p>
+<h3>M4 · Wave</h3>
+<ol>
+<li>Struct <code>S_WaveEntry</code> (WaveNumber, EnemyType, Count) และ <code>DT_Waves</code></li>
+<li><code>BP_WaveManager</code>: เตรียมตัว 15 วิ → อ่านแถวของ Wave → เรียก <code>SpawnGroup</code> → นับถอยหลังรอบถัดไป 15 วิ</li>
+<li>หลัง Wave 3 ปล่อยครบและไม่เหลือศัตรู เรียก <code>OnAllWavesCleared</code></li>
+</ol>
+<p class="test"><strong>ทดสอบ:</strong> Wave 1 = Basic 5, Wave 2 = 8 ตัว, Wave 3 = 14 ตัว (ก่อน S1 ใช้ Basic แทนได้)</p>
+<h3>M9 · HUD และเมนูซื้อ</h3>
+<ol>
+<li><code>WBP_HUD</code>: Text เหรียญ HP Wave และปุ่มป้อม 3 ชนิดกับเหมือง (เปิดใช้ตามที่ระบบพร้อม)</li>
+<li>Event Construct: Bind Dispatcher แล้วอัปเดตค่าเริ่มต้น 1 ครั้ง</li>
+<li>เลือกป้อมจากปุ่ม → คลิกช่อง → <code>TryBuild</code> ปุ่มที่เงินไม่พอให้ Set Is Enabled = False</li>
+</ol>
+<p class="test"><strong>ทดสอบ:</strong> ตัวเลขเปลี่ยนทันทีเมื่อซื้อ กำจัดศัตรู หรือฐานโดนตี</p>
+<h3>S4 · S8 · S9</h3>
+<ol>
+<li>หินบัง: Line Trace จากป้อมไปศัตรู ถ้าชน actor หินให้ข้ามตัวนั้น (แก้ใน <code>BP_TurretBase</code> นัดกับธราชนน์)</li>
+<li>Wave และนับถอยหลัง: เพิ่ม Text ใน HUD รับจาก <code>OnWaveChanged</code></li>
+<li>กล้อง: เลื่อนตามศัตรูที่ <code>Distance</code> มากที่สุด หยุดตามเมื่อผู้เล่นเลื่อนเอง</li>
+</ol>
+<p class="test"><strong>ทดสอบ:</strong> ป้อมหลังหินไม่ยิงทะลุ กล้องไม่สั่น</p>
 <h2>สมดุลเกม: จุดที่ต้องทดสอบ</h2>
 <ul>
 <li><strong>เป้า 500 คะแนน:</strong> คะแนนกำจัดรวม 355 + โทเคน 150 = 505 ถ้าไม่ได้ Perfect Wave เลยต้องเก็บโทเคนครบและกำจัดได้หมด เล่นจริงแล้วดูว่ายากเกินไปหรือไม่ (Perfect ครบทุก Wave ได้สูงสุด 576)</li>

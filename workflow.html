@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MP2 · วิธีทำงานร่วมกัน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav><a href="index.html">ภาพรวม</a><a href="tharachon.html">TharachonWarin</a><a href="kaz.html">Kaz-study</a><a href="workflow.html" aria-current="page">วิธีทำงานร่วมกัน</a></nav>
+<nav><a href="index.html">ภาพรวม</a><a href="build.html">วิธีสร้างเกม</a><a href="tharachon.html">TharachonWarin</a><a href="kaz.html">Kaz-study</a><a href="workflow.html" aria-current="page">วิธีทำงานร่วมกัน</a></nav>
 <main>
 <h1>วิธีทำงานร่วมกัน</h1>
 <p class="note"><strong>ไฟล์ <code>.uasset</code> และ <code>.umap</code> merge ไม่ได้</strong> ถ้าสองคนแก้ไฟล์เดียวกัน งานของคนหนึ่งจะหาย บอกกันก่อนเปิดแก้ทุกครั้ง</p>
@@ -40,12 +43,21 @@ git pull</code></pre></li>
 <li>ห้าม force push ที่ <code>main</code></li>
 </ul>
 
+<h2>กติกาทำงานสองคน (ใช้ต่อจาก MP1)</h2>
+<ul>
+<li>commit และ push อย่างน้อยวันละครั้งในวันที่ทำงาน pull ก่อนเปิดแมปของอีกคน</li>
+<li>Blueprint ระบบเกมมีเจ้าของคนเดียว เจอบั๊กในของอีกคนให้บอกเจ้าของ พร้อม log</li>
+<li>ห้าม commit <code>Config/DefaultEditor.ini</code> และโฟลเดอร์ build</li>
+<li>งานค้างที่ขวางอีกคน ให้ย้ายงานในวันนั้นเลย และจดว่าย้ายอะไรเพราะอะไร</li>
+<li>งานเสริมทำเมื่อผ่านจุดตรวจล่าสุดแล้วเท่านั้น</li>
+</ul>
 <h2>โครงโฟลเดอร์</h2>
 <div class="scroll"><table>
 <tr><th>โฟลเดอร์ใน <code>Content/TowerDefense</code></th><th>ใช้เก็บ</th><th>เจ้าของ</th></tr>
 <tr><td><code>Blueprints/</code></td><td>ศัตรู ป้อม ฐาน ระบบเกม</td><td>ธราชนน์</td></tr>
 <tr><td><code>Audio/</code></td><td>เสียง</td><td>ธราชนน์</td></tr>
 <tr><td><code>Data/</code></td><td>Data Table ค่าตัวเลข</td><td>ธราชนน์สร้างโครง, Kaz ปรับค่า</td></tr>
+<tr><td><code>Dev/</code></td><td>แมปทดสอบ ไม่อยู่ในเกมจริง</td><td>ทุกคน (แยกไฟล์กัน)</td></tr>
 <tr><td><code>Maps/</code></td><td>แมพ</td><td>Kaz</td></tr>
 <tr><td><code>UI/</code></td><td>Widget Blueprint (<code>WBP_</code>)</td><td>Kaz</td></tr>
 <tr><td><code>Art/</code></td><td>Material โมเดล เอฟเฟกต์</td><td>Kaz</td></tr>
