@@ -75,6 +75,7 @@
 <ol>
 <li>Struct <code>S_WaveEntry</code> (WaveNumber, EnemyType, Count) และ <code>DT_Waves</code></li>
 <li><code>BP_WaveManager</code>: เตรียมตัว 15 วิ → อ่านแถวของ Wave → เรียก <code>SpawnGroup</code> → นับถอยหลังรอบถัดไป 15 วิ</li>
+<li>M3 พร้อมแล้ว: วาง <code>BP_EnemySpawner</code> ในแมป ตั้ง <code>Paths</code> เป็น <code>BP_EnemyPath</code> ทั้ง 2 ตัว ปล่อย <code>TestCount</code> เป็น 0 แล้วเรียก <code>SpawnGroup(Type, Count)</code> โดย <code>Type</code> = <code>BP_EnemyBase</code></li>
 <li>หลัง Wave 3 ปล่อยครบและไม่เหลือศัตรู เรียก <code>OnAllWavesCleared</code></li>
 </ol>
 <p class="test"><strong>ทดสอบ:</strong> Wave 1 = Basic 5, Wave 2 = 8 ตัว, Wave 3 = 14 ตัว (ก่อน S1 ใช้ Basic แทนได้)</p>
