@@ -66,9 +66,9 @@
 <tr><td>ส. 30 ม.ค. (3)</td><td>S3, package</td><td><strong>จุดตรวจ 3</strong></td></tr>
 </table></div>
 <h2>วิธีสร้างทีละระบบ</h2>
-<h3>M2 · ศัตรูเดินตามทาง</h3>
+<h3>M2 · ศัตรูเดินตามทาง (เสร็จแล้ว)</h3>
 <ol>
-<li><code>BP_EnemyPath</code>: Actor มี Spline Component ชื่อ <code>PathSpline</code></li>
+<li><code>BP_EnemyPath</code>: Actor มี Spline Component ชื่อ <code>PathSpline</code> สร้างจุดจากตัวแปร <code>Waypoints</code> ใน Construction Script</li>
 <li><code>BP_EnemyBase</code>: ตัวแปร <code>Path</code>, <code>Distance</code>, <code>Speed</code>, <code>HP</code></li>
 <li>Event Tick: <code>Distance += Speed × CellSize × DeltaSeconds</code> → Get Location at Distance Along Spline → Set Actor Location</li>
 <li>เมื่อ Distance ≥ Spline Length: แจ้งฐาน แล้ว Destroy</li>

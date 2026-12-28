@@ -67,7 +67,7 @@
 <ol>
 <li>ต่อจาก <code>Lvl_TD_Blockout</code> ซึ่งจัดกล่องตามแผนที่ร่างแล้ว 1 ช่อง = 200 cm (ค่า <code>CellSize</code>)</li>
 <li>ตรวจกล่อง <code>BO_</code>: Grid 20×15 จุดเกิด ฐาน หิน โซน A/B/C</li>
-<li>วาง <code>BP_EnemyPath</code> 2 เส้นตาม waypoint <code>PathLeft_0–5</code> และ <code>PathRight_0–5</code> (ถ้ายังไม่มี BP ให้ใช้ Actor ที่มี Spline ชั่วคราว)</li>
+<li>ลาก <code>BP_EnemyPath</code> ลงแมป 2 ตัว ในช่อง <code>Waypoints</code> ใส่ <code>PathLeft_0–5</code> ให้ตัวแรก และ <code>PathRight_0–5</code> ให้ตัวที่สอง เรียงตามเลข เส้นจะสร้างเอง (ดูตัวอย่างในแมป <code>Dev/Test_EnemyPath</code>)</li>
 <li>ทำเครื่องหมายช่องวาง A1–C4 แล้วเปลี่ยนเป็น <code>BP_BuildSlot</code> ในสัปดาห์ที่ 2</li>
 </ol>
 <p class="test"><strong>ทดสอบ:</strong> ความยาว spline สองเส้นต่างกันไม่เกินครึ่งช่อง ช่องวางไม่ทับทางเดิน</p>
