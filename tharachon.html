@@ -98,13 +98,13 @@
 <li><code>TryBuild</code>: ช่องว่าง → จำนวนที่วางแล้ว &lt; 6 → <code>TrySpend</code> → Spawn</li>
 </ol>
 <p class="test"><strong>ทดสอบ:</strong> วางช่องเดิมซ้ำไม่ได้ ชิ้นที่ 7 ไม่ได้ และไม่เสียเหรียญ (แมป <code>Dev/Test_BuildAuto</code> และ <code>Test_BuildSlots</code>)</p>
-<h3>M6 · ป้อม Laser</h3>
+<h3>M6 · ป้อม Laser (เสร็จแล้ว)</h3>
 <ol>
-<li><code>BP_TurretBase</code>: ค่าจาก <code>DT_Turrets</code>, Set Timer ตาม <code>FireInterval</code></li>
+<li><code>BP_TurretBase</code>: ตัวแปร <code>Damage</code>, <code>Range</code>, <code>FireInterval</code> (ย้ายเข้า <code>DT_Turrets</code> ตอนทำ S2) ยิงแบบ cooldown: พร้อมแล้วยิงทันทีที่ศัตรูเข้าระยะ</li>
 <li>ทุกรอบ: หาศัตรูในระยะ <code>Range × CellSize</code> → เลือกตัวใกล้สุด → หันป้อม → เช็ก <code>IsValid</code> → <code>ApplyHit</code> (กันยิงศัตรูที่ตายไปแล้ว)</li>
 <li>ยิงแสดงด้วย Draw Debug Line ก่อน เอฟเฟกต์จริงเป็น C1</li>
 </ol>
-<p class="test"><strong>ทดสอบ:</strong> Basic (10 HP) ตายในนัดที่ 4</p>
+<p class="test"><strong>ทดสอบ:</strong> Basic (10 HP) ตายในนัดที่ 4 (แมป <code>Dev/Test_Turret</code>)</p>
 <h3>M10 · ชนะ แพ้ เริ่มใหม่</h3>
 <ol>
 <li>Bind <code>OnBaseDestroyed</code> = แพ้</li>
