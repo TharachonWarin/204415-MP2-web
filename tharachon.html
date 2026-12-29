@@ -105,13 +105,13 @@
 <li>ยิงแสดงด้วย Draw Debug Line ก่อน เอฟเฟกต์จริงเป็น C1</li>
 </ol>
 <p class="test"><strong>ทดสอบ:</strong> Basic (10 HP) ตายในนัดที่ 4 (แมป <code>Dev/Test_Turret</code>)</p>
-<h3>M10 · ชนะ แพ้ เริ่มใหม่</h3>
+<h3>M10 · ชนะ แพ้ เริ่มใหม่ (เสร็จแล้ว)</h3>
 <ol>
-<li>Bind <code>OnBaseDestroyed</code> = แพ้</li>
-<li>ชนะเมื่อ <code>OnAllWavesCleared</code> (ไม่เหลือศัตรู) และ HP &gt; 0</li>
+<li>แพ้: <code>BP_Base</code> เรียก <code>EndGame(false)</code> ใน <code>BP_TDGameMode</code> เมื่อ HP เหลือ 0</li>
+<li>ชนะ: ระบบ Wave เรียก <code>NotifyAllWavesCleared</code> ใน <code>BP_TDGameMode</code> ถ้า HP &gt; 0 จะชนะ</li>
 <li>แสดง Widget ผลลัพธ์ ปุ่ม Restart ใช้ Open Level แมปเดิม</li>
 </ol>
-<p class="test"><strong>ทดสอบ:</strong> ชนะ แพ้ แล้ว Restart ได้ เหรียญ 100 HP 100 Wave 1</p>
+<p class="test"><strong>ทดสอบ:</strong> ชนะ แพ้ แล้ว Restart ได้ เหรียญ 100 HP 100 Wave 1 (แมป <code>Dev/Test_Base</code> และ <code>Dev/Test_Restart</code>)</p>
 <h3>S1 · S2 · ชนิดเพิ่ม</h3>
 <ol>
 <li>สร้างเป็นลูกของคลาสแม่ หรือเลือกแถว Data Table เปลี่ยนเฉพาะค่าและสี</li>
