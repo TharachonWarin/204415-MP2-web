@@ -80,12 +80,12 @@
 <li><code>SpawnGroup(Type, Count)</code> เติมคิว แล้วใช้ Set Timer 1.5 วิ ปล่อยทีละตัว สลับเส้นทุกตัว</li>
 </ol>
 <p class="test"><strong>ทดสอบ:</strong> สั่ง 5 ตัว ออกซ้ายขวาสลับกัน ห่างกัน 1.5 วิ (แมป <code>Dev/Test_Spawner</code>)</p>
-<h3>M7 · HP ฐาน</h3>
+<h3>M7 · HP ฐาน (เสร็จแล้ว)</h3>
 <ol>
 <li><code>BP_Base</code>: <code>HP</code> = 100, <code>TakeHit(Amount)</code> ใช้ Clamp ไม่ให้ติดลบ</li>
 <li>เรียก <code>OnBaseHPChanged</code> ทุกครั้ง และ <code>OnBaseDestroyed</code> ครั้งเดียวเมื่อเหลือ 0</li>
 </ol>
-<p class="test"><strong>ทดสอบ:</strong> Basic ถึงฐาน 1 ตัว HP เหลือ 90</p>
+<p class="test"><strong>ทดสอบ:</strong> Basic ถึงฐาน 1 ตัว HP เหลือ 90 (แมป <code>Dev/Test_Base</code>)</p>
 <h3>M8 · เหรียญ</h3>
 <ol>
 <li>ใน <code>BP_TDGameMode</code>: <code>Coins</code> = 100, <code>AddCoins</code>, <code>TrySpend(Cost) → Boolean</code></li>
