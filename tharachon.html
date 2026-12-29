@@ -43,7 +43,7 @@
 <tr><td><span class="tag should">S1</span> Fast และ Tank (เสร็จแล้ว)</td><td>3</td><td>ค่าตรงตาราง สีแยกชัด Wave 2–3 ปล่อยครบ</td></tr>
 <tr><td><span class="tag should">S2</span> Shotgun และ Sniper (เสร็จแล้ว)</td><td>4</td><td>ดาเมจ ความถี่ ระยะ ราคา ตรงตาราง</td></tr>
 <tr><td><span class="tag should">S10</span> เหมืองเหรียญ (เสร็จแล้ว)</td><td>3</td><td>ราคา 60 ได้ +10 ทุก 4 วิ ไม่เกิน 2 และนับรวมใน 6 ช่อง</td></tr>
-<tr><td><span class="tag should">S3</span> อัปเกรด 1 ระดับ</td><td>3</td><td>จ่ายเท่าราคาป้อม ดาเมจ ×1.5 ปัดขึ้น อัปซ้ำไม่ได้</td></tr>
+<tr><td><span class="tag should">S3</span> อัปเกรด 1 ระดับ (เสร็จแล้ว)</td><td>3</td><td>จ่ายเท่าราคาป้อม ดาเมจ ×1.5 ปัดขึ้น อัปซ้ำไม่ได้</td></tr>
 <tr><td><span class="tag should">S5</span> คะแนน</td><td>2</td><td>นับคะแนนกำจัด โทเคน และ Perfect Wave ×1.2 ถูกต้อง แสดงผลเทียบเป้า 500</td></tr>
 <tr><td><span class="tag should">S6</span> โทเคนคลิกเก็บ</td><td>2</td><td>Wave ละ 5 ชิ้น ชิ้นละ 10 คะแนน เก็บได้ครั้งเดียว</td></tr>
 <tr><td><span class="tag should">S7</span> แถบ HP ศัตรู</td><td>1</td><td>ลดตามดาเมจ อ่านได้จากมุมกล้องหลัก</td></tr>
@@ -117,12 +117,12 @@
 <li>สร้างเป็นลูกของคลาสแม่ หรือเลือกแถว Data Table เปลี่ยนเฉพาะค่าและสี</li>
 </ol>
 <p class="test"><strong>ทดสอบ:</strong> ค่าทุกชนิดตรงตาราง (S1: แมป <code>Dev/Test_EnemyTypes</code> ส่วน Wave 2–3 รอ WaveManager จาก M4 · S2: แมป <code>Dev/Test_TurretTypes</code> และ <code>Dev/Test_TurretShow</code> ระยะ Shotgun ใช้ 2.5 แทน 2)</p>
-<h3>S10 · เหมือง (เสร็จแล้ว) และ S3 · อัปเกรด</h3>
+<h3>S10 · เหมือง และ S3 · อัปเกรด (เสร็จแล้ว)</h3>
 <ol>
 <li>เหมือง: Set Timer 4 วิ เรียก <code>AddCoins(10)</code> นับรวมใน 6 ช่อง และไม่เกิน 2</li>
 <li>อัปเกรด: คลิกป้อม → <code>TrySpend(ราคาป้อม)</code> → <code>Damage = Ceil(Damage × 1.5)</code> → ตั้ง <code>bUpgraded</code></li>
 </ol>
-<p class="test"><strong>ทดสอบ:</strong> เหมืองตัวที่ 3 วางไม่ได้ อัปเกรดซ้ำไม่ได้ (S10: แมป <code>Dev/Test_CoinMine</code> และ <code>Dev/Test_MineShow</code> ตอนทำ S3 ต้องไม่ให้อัปเกรด <code>BP_CoinMine</code>)</p>
+<p class="test"><strong>ทดสอบ:</strong> เหมืองตัวที่ 3 วางไม่ได้ อัปเกรดซ้ำไม่ได้ (S10: แมป <code>Dev/Test_CoinMine</code> และ <code>Dev/Test_MineShow</code> S3: แมป <code>Dev/Test_Upgrade</code> และ <code>Dev/Test_UpgradeShow</code> <code>BP_CoinMine</code> ตั้ง <code>CanUpgrade</code> = false)</p>
 <h2>QA: รายการทดสอบก่อน merge เข้า main</h2>
 <ul>
 <li>เปิด <code>Lvl_TD_Blockout</code> กด Play ได้ ไม่มี error สีแดงใน Output Log</li>
