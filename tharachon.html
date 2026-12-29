@@ -86,12 +86,12 @@
 <li>เรียก <code>OnBaseHPChanged</code> ทุกครั้ง และ <code>OnBaseDestroyed</code> ครั้งเดียวเมื่อเหลือ 0</li>
 </ol>
 <p class="test"><strong>ทดสอบ:</strong> Basic ถึงฐาน 1 ตัว HP เหลือ 90 (แมป <code>Dev/Test_Base</code>)</p>
-<h3>M8 · เหรียญ</h3>
+<h3>M8 · เหรียญ (เสร็จแล้ว)</h3>
 <ol>
 <li>ใน <code>BP_TDGameMode</code>: <code>Coins</code> = 100, <code>AddCoins</code>, <code>TrySpend(Cost) → Boolean</code></li>
 <li>ศัตรูตายจากป้อมเท่านั้นจึงได้เหรียญ ตัวที่ถึงฐานไม่ได้</li>
 </ol>
-<p class="test"><strong>ทดสอบ:</strong> กำจัด Basic ได้ +10, ซื้อ Laser หัก 50, เงินไม่พอคืน False</p>
+<p class="test"><strong>ทดสอบ:</strong> กำจัด Basic ได้ +10, ซื้อ Laser หัก 50, เงินไม่พอคืน False (แมป <code>Dev/Test_Coins</code>)</p>
 <h3>M5 · ช่องวาง</h3>
 <ol>
 <li><code>BP_BuildSlot</code>: ตัวแปร <code>Occupant</code> รับคลิกผ่าน On Clicked (เปิด Enable Click Events ใน PlayerController)</li>
@@ -101,7 +101,7 @@
 <h3>M6 · ป้อม Laser</h3>
 <ol>
 <li><code>BP_TurretBase</code>: ค่าจาก <code>DT_Turrets</code>, Set Timer ตาม <code>FireInterval</code></li>
-<li>ทุกรอบ: หาศัตรูในระยะ <code>Range × CellSize</code> → เลือกตัวใกล้สุด → หันป้อม → <code>ApplyHit</code></li>
+<li>ทุกรอบ: หาศัตรูในระยะ <code>Range × CellSize</code> → เลือกตัวใกล้สุด → หันป้อม → เช็ก <code>IsValid</code> → <code>ApplyHit</code> (กันยิงศัตรูที่ตายไปแล้ว)</li>
 <li>ยิงแสดงด้วย Draw Debug Line ก่อน เอฟเฟกต์จริงเป็น C1</li>
 </ol>
 <p class="test"><strong>ทดสอบ:</strong> Basic (10 HP) ตายในนัดที่ 4</p>
