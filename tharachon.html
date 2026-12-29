@@ -92,12 +92,12 @@
 <li>ศัตรูตายจากป้อมเท่านั้นจึงได้เหรียญ ตัวที่ถึงฐานไม่ได้</li>
 </ol>
 <p class="test"><strong>ทดสอบ:</strong> กำจัด Basic ได้ +10, ซื้อ Laser หัก 50, เงินไม่พอคืน False (แมป <code>Dev/Test_Coins</code>)</p>
-<h3>M5 · ช่องวาง</h3>
+<h3>M5 · ช่องวาง (เสร็จแล้ว)</h3>
 <ol>
 <li><code>BP_BuildSlot</code>: ตัวแปร <code>Occupant</code> รับคลิกผ่าน On Clicked (เปิด Enable Click Events ใน PlayerController)</li>
 <li><code>TryBuild</code>: ช่องว่าง → จำนวนที่วางแล้ว &lt; 6 → <code>TrySpend</code> → Spawn</li>
 </ol>
-<p class="test"><strong>ทดสอบ:</strong> วางช่องเดิมซ้ำไม่ได้ ชิ้นที่ 7 ไม่ได้ และไม่เสียเหรียญ</p>
+<p class="test"><strong>ทดสอบ:</strong> วางช่องเดิมซ้ำไม่ได้ ชิ้นที่ 7 ไม่ได้ และไม่เสียเหรียญ (แมป <code>Dev/Test_BuildAuto</code> และ <code>Test_BuildSlots</code>)</p>
 <h3>M6 · ป้อม Laser</h3>
 <ol>
 <li><code>BP_TurretBase</code>: ค่าจาก <code>DT_Turrets</code>, Set Timer ตาม <code>FireInterval</code></li>

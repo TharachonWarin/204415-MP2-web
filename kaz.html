@@ -68,7 +68,7 @@
 <li>ต่อจาก <code>Lvl_TD_Blockout</code> ซึ่งจัดกล่องตามแผนที่ร่างแล้ว 1 ช่อง = 200 cm (ค่า <code>CellSize</code>)</li>
 <li>ตรวจกล่อง <code>BO_</code>: Grid 20×15 จุดเกิด ฐาน หิน โซน A/B/C</li>
 <li>ลาก <code>BP_EnemyPath</code> ลงแมป 2 ตัว ในช่อง <code>Waypoints</code> ใส่ <code>PathLeft_0–5</code> ให้ตัวแรก และ <code>PathRight_0–5</code> ให้ตัวที่สอง เรียงตามเลข เส้นจะสร้างเอง (ดูตัวอย่างในแมป <code>Dev/Test_EnemyPath</code>)</li>
-<li>ทำเครื่องหมายช่องวาง A1–C4 แล้วเปลี่ยนเป็น <code>BP_BuildSlot</code> ในสัปดาห์ที่ 2</li>
+<li>ทำเครื่องหมายช่องวาง A1–C4 แล้ววาง <code>BP_BuildSlot</code> 12 ช่องตรงแผ่นโซน (M5 พร้อมแล้ว ดูตัวอย่างในแมป <code>Dev/Test_BuildSlots</code>)</li>
 </ol>
 <p class="test"><strong>ทดสอบ:</strong> ความยาว spline สองเส้นต่างกันไม่เกินครึ่งช่อง ช่องวางไม่ทับทางเดิน</p>
 <h3>M4 · Wave</h3>
@@ -85,7 +85,7 @@
 <li>Event Construct: Bind Dispatcher แล้วอัปเดตค่าเริ่มต้น 1 ครั้ง</li>
 <li>M7 พร้อมแล้ว: วาง <code>BP_Base</code> 1 ตัวที่ฐานในแมป HUD ใช้ค่าเริ่มต้นจาก <code>HP</code> และผูกกับ <code>OnBaseHPChanged(NewHP)</code></li>
 <li>M8 พร้อมแล้ว: Cast <code>Get Game Mode</code> เป็น <code>BP_TDGameMode</code> ค่าเริ่มต้นอ่านจาก <code>Coins</code> และผูกกับ <code>OnCoinsChanged(NewCoins)</code></li>
-<li>เลือกป้อมจากปุ่ม → คลิกช่อง → <code>TryBuild</code> ปุ่มที่เงินไม่พอให้ Set Is Enabled = False</li>
+<li>ปุ่มเลือกป้อมตั้งค่า <code>SelectedTurret</code> ใน <code>BP_TDGameMode</code> แล้วการคลิกช่องจะวางชนิดนั้นเอง ปุ่มที่เงินไม่พอให้ Set Is Enabled = False</li>
 </ol>
 <p class="test"><strong>ทดสอบ:</strong> ตัวเลขเปลี่ยนทันทีเมื่อซื้อ กำจัดศัตรู หรือฐานโดนตี</p>
 <h3>S4 · S8 · S9</h3>
