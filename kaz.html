@@ -78,7 +78,7 @@
 <li>M3 พร้อมแล้ว: วาง <code>BP_EnemySpawner</code> ในแมป ตั้ง <code>Paths</code> เป็น <code>BP_EnemyPath</code> ทั้ง 2 ตัว ปล่อย <code>TestCount</code> เป็น 0 แล้วเรียก <code>SpawnGroup(Type, Count)</code> โดย <code>Type</code> = <code>BP_EnemyBase</code></li>
 <li>S1 พร้อมแล้ว: Wave 2–3 ใช้ <code>Type</code> = <code>BP_EnemyFast</code> และ <code>BP_EnemyTank</code> ได้เลย (Basic คือ <code>BP_EnemyBase</code>)</li>
 <li>S2 พร้อมแล้ว: ปุ่มเลือกป้อมตั้ง <code>SelectedTurret</code> เป็น <code>BP_TurretBase</code> (Laser), <code>BP_TurretShotgun</code> หรือ <code>BP_TurretSniper</code></li>
-<li><strong>ต่างจากแผน:</strong> ระยะ Shotgun เปลี่ยนจาก 2 เป็น 2.5 ช่อง เพราะช่อง C1–C4 ห่างเส้นทาง 2 ช่องพอดี ระยะเดิมจึงแทบยิงไม่ถึง ถ้าจะปรับสมดุลต่อ อย่าให้ต่ำกว่าเดิมที่ 2.5 โดยไม่ย้ายช่องหรือเส้นทาง</li>
+<li><strong>ต่างจากแผน:</strong> ระยะ Shotgun เปลี่ยนจาก 2 เป็น 2.5 ช่อง เพราะช่อง C1–C4 ห่างเส้นทาง 2 ช่องพอดี ระยะเดิมจึงแทบยิงไม่ถึง ถ้าจะปรับสมดุลต่อ ระยะต้องมากกว่า 2 ช่อง ไม่อย่างนั้นช่อง C จะยิงไม่ถึง</li>
 <li>หลัง Wave 3 ปล่อยครบและไม่เหลือศัตรู เรียก <code>NotifyAllWavesCleared</code> ใน <code>BP_TDGameMode</code> (ถ้าไม่เรียก เกมจะไม่ชนะ)</li>
 </ol>
 <p class="test"><strong>ทดสอบ:</strong> Wave 1 = Basic 5, Wave 2 = 8 ตัว, Wave 3 = 14 ตัว (ก่อน S1 ใช้ Basic แทนได้)</p>
